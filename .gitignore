@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.astro/
+
+# Netlify local state (must not be committed)
+.netlify/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json

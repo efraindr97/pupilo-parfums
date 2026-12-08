@@ -1,0 +1,609 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ==========================================================================
+   Tailwind CSS v4 Theme Mapping — Pupilo Parfums
+   ========================================================================== */
+
+@theme {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-muted: var(--bg-muted);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-gold: var(--gold-primary);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-border: var(--gold-border);
+  --color-gold-ink: var(--gold-ink);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-error: var(--status-error);
+  --color-error-bg: var(--status-error-bg);
+  --color-success: var(--status-success);
+  --color-success-bg: var(--status-success-bg);
+
+  --color-whatsapp: var(--whatsapp-bg);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-ink: var(--whatsapp-ink);
+
+  --radius-editorial-sm: var(--radius-sm);
+  --radius-editorial-md: var(--radius-md);
+  --radius-editorial-lg: var(--radius-lg);
+  --radius-editorial-xl: var(--radius-xl);
+
+  --shadow-editorial-sm: var(--shadow-sm);
+  --shadow-editorial-card: var(--shadow-card);
+  --shadow-editorial-gold: var(--shadow-gold-glow);
+  --shadow-editorial-modal: var(--shadow-modal);
+
+  --ease-luxury: var(--ease-luxury);
+}
+
+/* ==========================================================================
+   Base Document Styles
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--ink-primary);
+  }
+}
+
+/* ==========================================================================
+   Metallic Gold Foil Surfaces & Gleaming CTA Shimmer (Inside @layer components
+   so Tailwind utilities like `fixed`, `absolute`, `w-auto` ALWAYS take priority)
+   Exact Client Gradient: #F0C900 -> #E0B000 -> #E9C62F -> #FDF781 -> #FCEC6C -> #FBD936
+   ========================================================================== */
+
+@layer components {
+  .bg-gold-foil {
+    background-image: var(--gold-foil-gradient);
+    color: var(--gold-foil-ink);
+  }
+
+  .btn-gold-foil {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-image: var(--gold-foil-gradient);
+    color: var(--gold-foil-ink);
+    border: 1px solid var(--gold-foil-border);
+    box-shadow:
+      inset 0 1px 0 rgb(255 253 210 / 0.7),
+      0 8px 24px -10px rgb(224 176 0 / 0.45);
+    transition:
+      transform var(--duration-fast) var(--ease-luxury),
+      box-shadow var(--duration-base) var(--ease-luxury),
+      filter var(--duration-fast) var(--ease-luxury);
+  }
+
+  .btn-gold-foil:hover {
+    background-image: var(--gold-foil-gradient-hover);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 232 / 0.85),
+      0 14px 34px -10px rgb(240 201 0 / 0.58);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold-foil:active {
+    transform: scale(0.985);
+  }
+
+  /* Botón persistente compacto en esquina inferior derecha con levitación suave */
+  .floating-whatsapp-cta {
+    position: fixed;
+    right: clamp(0.95rem, 2.2vw, 1.5rem);
+    bottom: clamp(0.95rem, 2.2vw, 1.5rem);
+    z-index: 50;
+    display: inline-flex;
+    width: fit-content;
+    max-width: max-content;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 46px;
+    padding: 0.65rem 1.05rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow:
+      inset 0 1px 0 rgb(255 253 210 / 0.78),
+      0 14px 32px -8px rgb(0 0 0 / 0.55),
+      0 0 0 1px rgb(14 13 10 / 0.28);
+  }
+
+  .floating-whatsapp-cta:hover {
+    animation-play-state: paused;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 235 / 0.9),
+      0 18px 38px -8px rgb(240 201 0 / 0.55),
+      0 0 0 1px rgb(14 13 10 / 0.3);
+  }
+
+  .text-gold-metallic {
+    background-image: var(--gold-foil-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-whatsapp-cta {
+    animation: pupilo-cta-float 3.8s ease-in-out infinite;
+  }
+
+  .btn-gold-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -75%;
+    width: 48%;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgb(255 255 245 / 0.08) 32%,
+      rgb(255 255 255 / 0.76) 50%,
+      rgb(255 255 245 / 0.08) 68%,
+      transparent 100%
+    );
+    transform: skewX(-22deg) translateX(0);
+    animation: pupilo-gold-gleam 4.2s var(--ease-luxury) infinite;
+  }
+
+  .btn-gold-shimmer:hover::after {
+    animation-duration: 1.7s;
+  }
+}
+
+@keyframes pupilo-cta-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes pupilo-gold-gleam {
+  0%,
+  58% {
+    transform: skewX(-22deg) translateX(0);
+    opacity: 0;
+  }
+  68% {
+    opacity: 1;
+  }
+  96% {
+    transform: skewX(-22deg) translateX(460%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: skewX(-22deg) translateX(480%);
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn-gold-foil {
+    background-image: none;
+    background-color: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+  }
+
+  .text-gold-metallic {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   3D Animated Backgrounds (Moving .webp Ken Burns + GPU Volumetric Smoke)
+   ========================================================================== */
+
+.hero-smoke-layer {
+  background-repeat: no-repeat;
+  will-change: transform, opacity;
+  opacity: 0.34;
+}
+
+.hero-smoke-layer--a {
+  background-image:
+    radial-gradient(ellipse 46% 36% at 32% 72%, rgb(253 247 129 / 0.24), transparent 72%),
+    radial-gradient(ellipse 42% 32% at 68% 60%, rgb(246 243 236 / 0.16), transparent 70%);
+}
+
+.hero-smoke-layer--b {
+  background-image:
+    radial-gradient(ellipse 40% 34% at 58% 76%, rgb(240 201 0 / 0.2), transparent 72%),
+    radial-gradient(ellipse 38% 30% at 38% 48%, rgb(253 247 129 / 0.14), transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-smoke-layer--a {
+    animation: pupilo-hero-smoke-a 11s ease-in-out infinite alternate;
+  }
+
+  .hero-smoke-layer--b {
+    animation: pupilo-hero-smoke-b 14s ease-in-out infinite alternate;
+  }
+
+  .ambient-ken-burns {
+    will-change: transform;
+    animation: pupilo-ken-burns 20s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pupilo-hero-smoke-a {
+  0% {
+    transform: translate3d(-4%, 6%, 0) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    opacity: 0.44;
+  }
+  100% {
+    transform: translate3d(5%, -10%, 0) scale(1.14);
+    opacity: 0.28;
+  }
+}
+
+@keyframes pupilo-hero-smoke-b {
+  0% {
+    transform: translate3d(5%, 8%, 0) scale(1.04);
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-6%, -12%, 0) scale(1.16);
+    opacity: 0.26;
+  }
+}
+
+@keyframes pupilo-ken-burns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(-2.2%, -1.6%, 0);
+  }
+}
+
+/* ==========================================================================
+   3D Editorial Tilt & Multi-Layer Depth Helpers
+   ========================================================================== */
+
+.tilt-3d-perspective {
+  perspective: 1100px;
+}
+
+.tilt-3d-surface {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 420ms var(--ease-luxury);
+}
+
+.tilt-3d-depth-sm {
+  transform: translateZ(20px);
+}
+
+.tilt-3d-depth-md {
+  transform: translateZ(36px);
+}
+
+.tilt-3d-depth-lg {
+  transform: translateZ(56px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tilt-3d-idle-float {
+    animation: pupilo-3d-idle-sway 7.5s ease-in-out infinite;
+  }
+}
+
+@keyframes pupilo-3d-idle-sway {
+  0%,
+  100% {
+    transform: rotateX(2.5deg) rotateY(-4deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-2.5deg) rotateY(4.5deg) translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d-surface,
+  .tilt-3d-idle-float {
+    transform: none !important;
+    animation: none !important;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessible Loading Skeleton Shimmer
+   ========================================================================== */
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      light-dark(rgb(255 255 255 / 0.58), rgb(253 247 129 / 0.14)) 50%,
+      transparent 100%
+    );
+    animation: pupilo-shimmer 1.6s var(--ease-luxury) infinite;
+  }
+}
+
+@keyframes pupilo-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================================
+   2.0s 3D Perfume Flacon Editorial Loader Choreography
+   - Phase 1 (0ms–1250ms): 3D Flacon arrival, metallic glint & readable phrase
+   - Phase 2 (1250ms–1600ms): Cap pop-in uncapping + golden mist burst
+   - Phase 3 (1600ms–2000ms): Forward optical lens focus revealing the page
+   ========================================================================== */
+
+.perfume-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-canvas);
+  pointer-events: auto;
+  will-change: opacity, transform, filter;
+}
+
+.perfume-loader__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  will-change: transform, filter, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .perfume-loader {
+    animation: perfume-loader-exit 400ms var(--ease-luxury) 1600ms both;
+  }
+
+  .perfume-loader__stage {
+    animation: perfume-lens-reveal 400ms var(--ease-luxury) 1600ms both;
+  }
+
+  .perfume-loader__bottle-3d {
+    transform-style: preserve-3d;
+    animation: perfume-bottle-3d-enter 1250ms var(--ease-luxury) 0ms both;
+  }
+
+  .perfume-loader__cap {
+    transform-origin: 50% 24%;
+    animation: perfume-cap-pop 350ms var(--ease-luxury) 1250ms both;
+  }
+
+  .perfume-loader__vapor {
+    transform-origin: 50% 26%;
+    animation: perfume-vapor-burst 380ms var(--ease-luxury) 1250ms both;
+  }
+
+  .perfume-loader__progress {
+    transform-origin: left center;
+    animation: perfume-progress-fill 1250ms linear 0ms both;
+  }
+
+  .perfume-loader__phrase {
+    animation: perfume-phrase-in 420ms var(--ease-luxury) 120ms both;
+  }
+}
+
+@keyframes perfume-bottle-3d-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotateY(-18deg) rotateX(6deg) scale(0.9);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) rotateY(6deg) rotateX(-2deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-2px) rotateY(0deg) rotateX(0deg) scale(1.02);
+  }
+}
+
+@keyframes perfume-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes perfume-phrase-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes perfume-cap-pop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-24px) rotate(-11deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-32px) rotate(-16deg) scale(0.98);
+    opacity: 0.15;
+  }
+}
+
+@keyframes perfume-vapor-burst {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.4);
+    filter: blur(2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.12);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.48);
+    filter: blur(7px);
+  }
+}
+
+@keyframes perfume-lens-reveal {
+  0% {
+    transform: scale(1);
+    filter: blur(0px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.48);
+    filter: blur(14px);
+    opacity: 0;
+  }
+}
+
+@keyframes perfume-loader-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfume-loader {
+    animation: perfume-loader-reduced 280ms ease-out 320ms both;
+  }
+
+  .perfume-loader__stage,
+  .perfume-loader__bottle-3d,
+  .perfume-loader__cap,
+  .perfume-loader__vapor,
+  .perfume-loader__progress,
+  .perfume-loader__phrase {
+    animation: none;
+  }
+}
+
+@keyframes perfume-loader-reduced {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   Native Dialog Open Transitions & Layout Safety
+   ========================================================================== */
+
+dialog.editorial-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.editorial-dialog[open] {
+    animation: pupilo-dialog-in 240ms var(--ease-luxury) both;
+  }
+}
+
+@keyframes pupilo-dialog-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

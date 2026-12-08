@@ -1,0 +1,46 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { VaporHeading } from "@/components/sections/VaporHeading";
+import { FamilyGuide } from "@/components/sections/FamilyGuide";
+import { AmbientLuxuryBg } from "@/components/ui/ambient-luxury-bg";
+---
+
+<BaseLayout
+  title="Familias Olfativas"
+  description="Aprende a leer la pirámide olfativa, las familias aromáticas y las concentraciones en alta perfumería árabe y nicho."
+>
+  <section class="relative overflow-hidden border-b border-border-subtle bg-surface/40">
+    <AmbientLuxuryBg
+      variant="header"
+      backdropImage="/images/perfume-spice.webp"
+      client:load
+    />
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="max-w-2xl space-y-3">
+        <div class="flex items-center gap-3">
+          <span aria-hidden="true" class="h-px w-8 bg-gold-foil"></span>
+          <p class="text-[0.7rem] font-semibold tracking-[0.26em] uppercase text-gold">
+            Cultura Olfativa
+          </p>
+        </div>
+        <VaporHeading
+          as="h1"
+          id="main-content"
+          tabIndex={-1}
+          immediate
+          className="text-[length:var(--text-3xl)] leading-[var(--leading-tight)] font-semibold"
+          client:load
+          text="Guía de Familias Olfativas"
+        />
+        <p class="text-sm leading-relaxed text-ink-secondary sm:text-base">
+          Explicación clara y directa para principiantes, combinada con notas, acordes y
+          concentraciones precisas para conocedores.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Familias olfativas y concentraciones" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <FamilyGuide client:load />
+  </section>
+</BaseLayout>

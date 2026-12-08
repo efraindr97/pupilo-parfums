@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Pupilo Parfums — Impeccable Editorial Design Tokens
+   Gold Foil Reference: #F0C900 -> #E0B000 -> #E9C62F -> #FDF781 -> #FCEC6C -> #FBD936
+   Zero green anywhere · Obsidian + Ivory + Metallic Gold Foil
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* ------------------------------------------------------------------------
+     Raw Brand Palette (Exact Client Gold Foil Stops)
+     ------------------------------------------------------------------------ */
+  --palette-ivory-0: #ffffff;
+  --palette-ivory-50: #faf8f4;
+  --palette-ivory-100: #f3efe6;
+  --palette-ivory-200: #e7e0d2;
+
+  --palette-obsidian-950: #09090b;
+  --palette-obsidian-900: #111114;
+  --palette-obsidian-800: #18181c;
+  --palette-obsidian-700: #25252b;
+
+  --palette-gold-base: #f0c900;
+  --palette-gold-deep: #e0b000;
+  --palette-gold-mid: #e9c62f;
+  --palette-gold-specular: #fdf781;
+  --palette-gold-glow: #fcec6c;
+  --palette-gold-satin: #fbd936;
+
+  /* Accessible gold text tones on Light Mode ivory (>= 4.5:1 WCAG AA) */
+  --palette-gold-bronze: #855e00;
+  --palette-gold-bronze-deep: #6b4b00;
+
+  /* ------------------------------------------------------------------------
+     Metallic Gold Foil Gradients (Primary CTAs, WhatsApp CTA & Icons)
+     ------------------------------------------------------------------------ */
+  --gold-foil-gradient: linear-gradient(
+    115deg,
+    #f0c900 0%,
+    #e0b000 28%,
+    #e9c62f 46%,
+    #fdf781 68%,
+    #fcec6c 82%,
+    #fbd936 100%
+  );
+  --gold-foil-gradient-hover: linear-gradient(
+    115deg,
+    #f7d318 0%,
+    #eabc00 25%,
+    #f2d341 46%,
+    #fffba3 68%,
+    #fdf07c 84%,
+    #fde04b 100%
+  );
+  --gold-foil-ink: #0e0d0a;
+  --gold-foil-border: light-dark(#b38600, #fcec6c);
+
+  /* ------------------------------------------------------------------------
+     Semantic Surface, Ink & Accent Tokens (light-dark() WCAG AA/AAA)
+     ------------------------------------------------------------------------ */
+  --bg-canvas: light-dark(var(--palette-ivory-50), var(--palette-obsidian-950));
+  --bg-surface: light-dark(var(--palette-ivory-0), var(--palette-obsidian-900));
+  --bg-elevated: light-dark(var(--palette-ivory-100), var(--palette-obsidian-800));
+  --bg-muted: light-dark(var(--palette-ivory-200), var(--palette-obsidian-700));
+
+  --ink-primary: light-dark(#11100c, #f6f3ec);
+  --ink-secondary: light-dark(#4a453c, #bab3a4);
+  --ink-muted: light-dark(#676053, #8f887a);
+
+  /* Gold accents tuned per surface for crisp legibility */
+  --gold-primary: light-dark(var(--palette-gold-bronze), var(--palette-gold-base));
+  --gold-hover: light-dark(var(--palette-gold-bronze-deep), var(--palette-gold-specular));
+  --gold-soft: light-dark(rgb(240 201 0 / 0.14), rgb(240 201 0 / 0.13));
+  --gold-border: light-dark(rgb(133 94 0 / 0.42), rgb(251 217 54 / 0.42));
+  --gold-ink: #0e0d0a;
+
+  /* Editorial 1px Hairline Borders */
+  --border-subtle: light-dark(rgb(17 16 12 / 0.11), rgb(246 243 236 / 0.11));
+  --border-strong: light-dark(rgb(17 16 12 / 0.24), rgb(246 243 236 / 0.22));
+
+  /* Status Tokens (Zero harsh neon; warm burgundy error, refined gold/bronze confirmation) */
+  --status-error: light-dark(#9e1f28, #ff8b94);
+  --status-error-bg: light-dark(#fcf0f1, rgb(158 31 40 / 0.2));
+  --status-success: light-dark(#7a5600, #fcec6c);
+  --status-success-bg: light-dark(rgb(240 201 0 / 0.16), rgb(240 201 0 / 0.14));
+
+  /* WhatsApp tokens now unified 100% into Metallic Gold Foil (zero green) */
+  --whatsapp-bg: var(--palette-gold-base);
+  --whatsapp-hover: var(--palette-gold-satin);
+  --whatsapp-ink: var(--gold-foil-ink);
+
+  --selection-bg: light-dark(rgb(240 201 0 / 0.34), rgb(240 201 0 / 0.32));
+  --scrollbar-thumb: light-dark(#c6b793, #3a372f);
+  --scrollbar-track: light-dark(var(--palette-ivory-100), var(--palette-obsidian-950));
+
+  /* ------------------------------------------------------------------------
+     Typography Scale (Exact Logo Match: Cinzel + Montserrat)
+     ------------------------------------------------------------------------ */
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.14vw, 0.9375rem);
+  --text-base: clamp(0.96875rem, 0.94rem + 0.16vw, 1.03125rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.32rem + 1.25vw, 2.35rem);
+  --text-3xl: clamp(2.125rem, 1.58rem + 2.2vw, 3.35rem);
+  --text-4xl: clamp(2.55rem, 1.78rem + 3.2vw, 4.4rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.24;
+  --leading-normal: 1.62;
+  --leading-relaxed: 1.76;
+
+  /* ------------------------------------------------------------------------
+     Spacing Scale
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ------------------------------------------------------------------------
+     Architectural Editorial Radii (Crisp & Restraint — Anti-AI-Bubble)
+     ------------------------------------------------------------------------ */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     Layered Editorial Shadows
+     ------------------------------------------------------------------------ */
+  --shadow-sm: light-dark(
+    0 1px 2px rgb(17 16 12 / 0.06),
+    0 2px 6px rgb(0 0 0 / 0.4)
+  );
+  --shadow-card: light-dark(
+    0 16px 38px -18px rgb(17 16 12 / 0.16),
+    0 24px 54px -22px rgb(0 0 0 / 0.78)
+  );
+  --shadow-gold-glow: light-dark(
+    0 10px 28px -8px rgb(224 176 0 / 0.42),
+    0 12px 34px -8px rgb(240 201 0 / 0.36)
+  );
+  --shadow-modal: light-dark(
+    0 28px 68px -20px rgb(17 16 12 / 0.32),
+    0 32px 84px -20px rgb(0 0 0 / 0.9)
+  );
+
+  /* ------------------------------------------------------------------------
+     Motion Tokens
+     ------------------------------------------------------------------------ */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+
+  accent-color: var(--gold-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* ==========================================================================
+   Accessibility Primitives (Modern Web Guidance)
+   ========================================================================== */
+
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   Native <dialog> Scroll Containment & Backdrop
+   ========================================================================== */
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(5 5 7 / 0.78);
+  backdrop-filter: blur(10px);
+}
+
+/* ==========================================================================
+   Post-Interaction Form Validation (:user-invalid / :user-valid + Fallbacks)
+   ========================================================================== */
+
+.field-error-msg {
+  display: none;
+  color: var(--status-error);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  margin-top: var(--space-1);
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--status-error);
+  background-color: var(--status-error-bg);
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .field-error-msg,
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) ~ .field-error-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+:is(input, select, textarea):is(:user-valid, .user-valid-fallback) {
+  border-color: var(--gold-border);
+}
+
+/* ==========================================================================
+   Zero-JS Theme Icon & Label Branching
+   ========================================================================== */
+
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-sun {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-moon {
+  display: inline-flex;
+}
+
+@media (pointer: coarse) {
+  :where(button, a[role="button"], input:not([type="checkbox"]):not([type="radio"]), select, summary) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  dialog:modal {
+    border: 2px solid CanvasText;
+  }
+}

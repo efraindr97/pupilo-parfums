@@ -1,0 +1,171 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { VaporHeading } from "@/components/sections/VaporHeading";
+import { ContactForm } from "@/components/sections/ContactForm";
+import { AmbientLuxuryBg } from "@/components/ui/ambient-luxury-bg";
+import { SITE_CONFIG } from "@/data/site";
+import { buildWhatsAppUrl } from "@/lib/utils";
+
+const directWhatsAppHref = buildWhatsAppUrl(
+  SITE_CONFIG.whatsappPhone,
+  SITE_CONFIG.defaultWhatsappMessage,
+);
+
+const faqs = [
+  {
+    q: "¿Cómo realizo un pedido si no hay carrito de compras?",
+    a: "Eliges la fragancia en el catálogo (o haces la Asesoría VIP) y pulsas el botón de WhatsApp. Se abre una conversación con el nombre del perfume ya escrito para confirmar stock, método de pago y envío en minutos.",
+  },
+  {
+    q: "¿Todos los perfumes son 100% originales?",
+    a: "Sí. Trabajamos exclusivamente con importación directa y frascos originales sellados de fábrica, sin imitaciones ni decants alterados.",
+  },
+  {
+    q: "¿Cuánto tarda el envío y cómo llega embalado?",
+    a: "Los envíos nacionales llegan en 24–48 horas laborables con protección reforzada antigolpes para garantizar que el estuche y el frasco lleguen intactos.",
+  },
+  {
+    q: "¿Pueden asesorarme si es mi primer perfume árabe?",
+    a: "Por supuesto. Cuéntanos qué tipo de aromas te agradan o en qué ocasiones lo usarás y te enviaremos 3 recomendaciones precisas para no comprar a ciegas.",
+  },
+];
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contacta directamente con WhatsApp de Ventas de Pupilo Parfums o envíanos tu consulta mediante nuestro formulario."
+>
+  <section class="relative overflow-hidden border-b border-border-subtle bg-surface/40">
+    <AmbientLuxuryBg
+      variant="header"
+      backdropImage="/images/perfume-musk.webp"
+      client:load
+    />
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="max-w-2xl space-y-3">
+        <div class="flex items-center gap-3">
+          <span aria-hidden="true" class="h-px w-8 bg-gold-foil"></span>
+          <p class="text-[0.7rem] font-semibold tracking-[0.26em] uppercase text-gold">
+            Atención Directa P2P
+          </p>
+        </div>
+        <VaporHeading
+          as="h1"
+          id="main-content"
+          tabIndex={-1}
+          immediate
+          className="text-[length:var(--text-3xl)] leading-[var(--leading-tight)] font-semibold"
+          client:load
+          text="Hablemos de tu Próxima Fragancia"
+        />
+        <p class="text-sm leading-relaxed text-ink-secondary sm:text-base">
+          Escríbenos directamente al WhatsApp de Ventas para respuesta inmediata o déjanos tu
+          consulta en el formulario.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid Asimétrico Editorial: Canal Directo + Formulario -->
+  <section aria-label="Canales de contacto" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <aside class="space-y-8 lg:col-span-5">
+        <div class="border-t-2 border-gold pt-6">
+          <p class="text-[0.7rem] font-semibold tracking-[0.24em] uppercase text-gold">
+            Canal Preferente
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-ink-primary">
+            WhatsApp de Ventas
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Stock en tiempo real, precios actualizados y asesoría personalizada sin esperas.
+          </p>
+
+          <a
+            href={directWhatsAppHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold-foil btn-gold-shimmer mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[var(--radius-sm)] px-6 py-3.5 text-xs font-bold tracking-[0.1em] uppercase"
+          >
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.06 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+              ></path>
+            </svg>
+            <span>Escribir a {SITE_CONFIG.whatsappDisplay}</span>
+          </a>
+        </div>
+
+        <dl class="divide-y divide-border-subtle border-y border-border-subtle text-sm">
+          <div class="py-4">
+            <dt class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ink-muted">
+              Horario de atención
+            </dt>
+            <dd class="mt-1 text-ink-primary">{SITE_CONFIG.hours}</dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ink-muted">
+              Correo de consultas
+            </dt>
+            <dd class="mt-1">
+              <a href={`mailto:${SITE_CONFIG.email}`} class="text-ink-primary transition-colors hover:text-gold">
+                {SITE_CONFIG.email}
+              </a>
+            </dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-ink-muted">
+              Cobertura y garantías
+            </dt>
+            <dd class="mt-1 text-ink-secondary">{SITE_CONFIG.location}</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="lg:col-span-7">
+        <ContactForm client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes (Acordeón Hairline Accesible — sin headings dentro de <summary>) -->
+  <section aria-labelledby="faq-heading" class="border-t border-border-subtle bg-surface/40 py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 space-y-2">
+        <p class="text-[0.7rem] font-semibold tracking-[0.26em] uppercase text-gold">
+          Preguntas Frecuentes
+        </p>
+        <VaporHeading
+          as="h2"
+          id="faq-heading"
+          className="text-[length:var(--text-2xl)] leading-[var(--leading-snug)] font-semibold"
+          client:visible
+          text="Todo Claro Antes de tu Pedido"
+        />
+      </div>
+
+      <div class="divide-y divide-border-subtle border-y border-border-subtle">
+        {
+          faqs.map((item) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-ink-primary transition-colors hover:text-gold sm:text-base [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
+                <span
+                  aria-hidden="true"
+                  class="shrink-0 font-mono text-lg leading-none text-gold transition-transform duration-200 group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 max-w-3xl pr-8 text-sm leading-relaxed text-ink-secondary">
+                {item.a}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

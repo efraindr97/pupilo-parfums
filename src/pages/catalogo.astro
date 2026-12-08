@@ -1,0 +1,56 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { VaporHeading } from "@/components/sections/VaporHeading";
+import { CatalogExplorer } from "@/components/sections/CatalogExplorer";
+import { AmbientLuxuryBg } from "@/components/ui/ambient-luxury-bg";
+---
+
+<BaseLayout
+  title="Catálogo"
+  description="Explora el catálogo de alta perfumería árabe y nicho de Pupilo Parfums. Filtra por sensación o familia olfativa y confirma disponibilidad por WhatsApp."
+>
+  <section class="relative overflow-hidden border-b border-border-subtle bg-surface/40">
+    <AmbientLuxuryBg
+      variant="header"
+      backdropImage="/images/perfume-gourmand.webp"
+      client:load
+    />
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-3">
+          <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="h-px w-8 bg-gold-foil"></span>
+            <p class="text-[0.7rem] font-semibold tracking-[0.26em] uppercase text-gold">
+              Colección Privada
+            </p>
+          </div>
+          <VaporHeading
+            as="h1"
+            id="main-content"
+            tabIndex={-1}
+            immediate
+            className="text-[length:var(--text-3xl)] leading-[var(--leading-tight)] font-semibold"
+            client:load
+            text="Catálogo de Fragancias"
+          />
+          <p class="text-sm leading-relaxed text-ink-secondary sm:text-base">
+            Explora por sensación o género, abre cada ficha para ver su pirámide olfativa y pide
+            directamente por WhatsApp.
+          </p>
+        </div>
+
+        <a
+          href="/asesoria-vip"
+          class="inline-flex min-h-11 shrink-0 items-center gap-2 self-start border-b border-border-strong pb-1 text-xs font-semibold tracking-[0.14em] uppercase text-ink-primary transition-colors hover:border-gold hover:text-gold md:self-auto"
+        >
+          <span>¿Indeciso? Asesoría VIP</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Explorador de catálogo" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <CatalogExplorer client:load />
+  </section>
+</BaseLayout>

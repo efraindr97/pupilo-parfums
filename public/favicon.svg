@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Pupilo Parfums">
+  <defs>
+    <linearGradient id="pp-gold" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#EED2A5" />
+      <stop offset="50%" stop-color="#D4AF7A" />
+      <stop offset="100%" stop-color="#9B7448" />
+    </linearGradient>
+    <linearGradient id="pp-gold-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EED2A5" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#9B7448" stop-opacity="0.35" />
+    </linearGradient>
+    <radialGradient id="pp-aura" cx="50%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#D4AF7A" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0B0B0C" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded Obsidian Crest -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#0B0B0C" />
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#pp-aura)" />
+  <rect x="7" y="7" width="114" height="114" rx="25" fill="none" stroke="url(#pp-gold-soft)" stroke-width="1.5" />
+
+  <!-- Geometric Perfume Stopper Crown -->
+  <polygon points="52,18 76,18 72,30 56,30" fill="none" stroke="url(#pp-gold)" stroke-width="2" stroke-linejoin="round" />
+  <line x1="57" y1="34" x2="71" y2="34" stroke="url(#pp-gold)" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Four-Point Champagne Sparkle -->
+  <path d="M96 22 L98 28 L104 30 L98 32 L96 38 L94 32 L88 30 L94 28 Z" fill="url(#pp-gold)" />
+
+  <!-- Interlocking Editorial PP Monogram -->
+  <g fill="none" stroke="url(#pp-gold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left P -->
+    <path d="M35 95 V46 H54 C64 46 69 52 69 60.5 C69 69 64 75 54 75 H35" />
+    <!-- Right P -->
+    <path d="M62 95 V46 H81 C91 46 96 52 96 60.5 C96 69 91 75 81 75 H62" />
+  </g>
+
+  <!-- Subtle Serif Accents -->
+  <line x1="29" y1="95" x2="41" y2="95" stroke="url(#pp-gold)" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="56" y1="95" x2="68" y2="95" stroke="url(#pp-gold)" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="29" y1="46" x2="38" y2="46" stroke="url(#pp-gold)" stroke-width="2.5" stroke-linecap="round" />
+</svg>
